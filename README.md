@@ -25,6 +25,8 @@ To use another service, put its address in `formEndpoint`; it must accept a JSON
 ## Put it online
 **Vercel:** import this repository and press Deploy; `vercel.json` holds the settings. After that, every push to `main` updates the site.
 
+**Netlify:** import this repository and press Deploy; `netlify.toml` holds the settings, and the site's address is filled in by itself.
+
 **Without GitHub:** drag the `site` folder onto Netlify Drop (app.netlify.com/drop), or upload its contents to any web host.
 Once you have a domain, set `siteUrl` and build again so shared links show the preview image.
 

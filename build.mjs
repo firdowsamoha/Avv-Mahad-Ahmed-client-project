@@ -9,7 +9,9 @@ const t = (s) => esc(s).replace(PH, (m) => `<span class="ph">${m}</span>`);
 const each = (a, f) => a.map(f).join("\n");
 
 const { contact: k, credentials: cr, recognition: r } = c;
-const site = isPh(c.siteUrl) ? "" : c.siteUrl.replace(/\/$/, "");
+// Netlify gives the site's own address (or custom domain) in URL while it builds
+const address = (process.env.NETLIFY && process.env.URL) || c.siteUrl;
+const site = isPh(address) ? "" : address.replace(/\/$/, "");
 const wa = `https://wa.me/${k.phone.replace(/\D/g, "")}`;
 
 /* ---------- shapes: section points, services and project pictures ---------- */

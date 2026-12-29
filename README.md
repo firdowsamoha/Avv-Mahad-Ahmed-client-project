@@ -14,13 +14,13 @@
 - CV: the website offers `site/mahad-ahmed-mohamed-cv.pdf`. Its text is in `cv/cv.html` (fonts in `cv/fonts/`): edit it, open it in Chrome and print to PDF (A4, background graphics on, headers and footers off). Or replace the PDF with your own under the same name.
 - Project images: save them in `site/images/` at about 1200 × 825 px. They appear in a frame inside the drawing. Set `image` and describe the picture in `imageAlt`.
 
-## Connect the contact form
-Until you connect a service, the form checks the entries, then lets the visitor send the prepared message by email or WhatsApp. To receive messages directly:
-1. Create a form at formspree.io, or any service that accepts a JSON POST.
-2. Copy its address, such as `https://formspree.io/f/abcdwxyz`, into `formEndpoint` in `content.js`.
-3. Build, upload, and send yourself a test message.
+## The contact form
+Messages go to the email address in `formEndpoint` (`content.js`) through formsubmit.co, a free service that needs no account.
+1. Once the site is online, send one test message from the form.
+2. FormSubmit then emails an activation link to that address. Open it (check Spam too). Messages arrive from then on.
+3. If the site moves to a new domain, send a test again in case it asks for a new activation.
 
-The form then shows a success message once the service accepts the message, or an error with your email address if it fails.
+To use another service, put its address in `formEndpoint`; it must accept a JSON POST. If a message cannot be delivered, the visitor is offered email or WhatsApp with the message filled in.
 
 ## Put it online
 **Vercel:** import this repository and press Deploy; `vercel.json` holds the settings. After that, every push to `main` updates the site.

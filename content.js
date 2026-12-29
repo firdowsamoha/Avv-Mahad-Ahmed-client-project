@@ -22,9 +22,9 @@ export default {
   // Your web address once you have one, for example "https://www.example.com"
   siteUrl: "[WEBSITE ADDRESS]",
 
-  // Where the contact form sends messages (see README.md). While this is a
-  // placeholder, the form prepares the message for email or WhatsApp instead.
-  formEndpoint: "[FORM ENDPOINT]",
+  // Where the contact form sends messages (see README.md). If the service cannot
+  // take a message, the visitor is offered email or WhatsApp instead.
+  formEndpoint: "https://formsubmit.co/ajax/avv.mahad@gmail.com",
 
   contact: {
     heading: "Let’s discuss your case or project",

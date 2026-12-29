@@ -187,25 +187,29 @@ $("#cv-missing")?.addEventListener("click", () => { $("#cv-note").hidden = false
     const data = Object.fromEntries([...new FormData(form)].map(([key, v]) => [key, v.trim()]));
     const endpoint = form.getAttribute("action");
 
-    if (!endpoint) {
-      // No form service connected: hand the message to the visitor's own email or WhatsApp.
-      const subject = `Consultation request: ${data.service}`;
+    const subject = `Consultation request: ${data.service}`;
+    // Used when no form service is connected or it did not accept the message:
+    // hands the message to the visitor's own email or WhatsApp.
+    const handOver = (title, text) => {
       const body = `${data.message}\n\nName: ${data.name}\nEmail: ${data.email}\n${data.organization ? `Organization: ${data.organization}\n` : ""}Service needed: ${data.service}`;
       $("[data-by=email]").href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       $("[data-by=wa]").href = `${form.dataset.wa}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
-      return finish("Your message is ready, but not sent yet", "Choose how to send it. Your email app or WhatsApp will open with the message filled in, and you press send there.", false);
-    }
+      finish(title, text, false);
+    };
+    if (!endpoint) return handOver("Your message is ready, but not sent yet", "Choose how to send it. Your email app or WhatsApp will open with the message filled in, and you press send there.");
 
     const label = send.textContent;
     send.disabled = true;
     send.textContent = "Sending";
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _template: "table" }) });
+      const reply = await res.json().catch(() => ({}));
+      // Some services answer 200 with success "false", for example before the form is activated
+      if (!res.ok || String(reply.success) === "false") throw new Error(res.status);
       form.reset();
       finish("Your message was sent", "Thank you. I will reply to the email address you gave.", true);
     } catch {
-      fail.textContent = `Your message was not sent. Check your connection and try again, or write to ${form.dataset.email}.`;
+      handOver("Your message was not sent", "The form could not deliver it. Send the same message by email or WhatsApp instead: it is already filled in, and you press send there.");
     } finally {
       send.disabled = false;
       send.textContent = label;

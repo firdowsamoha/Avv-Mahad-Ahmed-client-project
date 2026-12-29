@@ -90,10 +90,10 @@ const html = `<!DOCTYPE html>
 <meta property="og:title" content="${esc(c.seo.title)}">
 <meta property="og:description" content="${esc(c.seo.description)}">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="${site ? `${site}/` : ""}images/og.png">
+<meta property="og:image" content="${site ? `${site}/` : ""}images/share-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(`${c.name}, ${c.title}`)}">
+<meta property="og:image:alt" content="${esc(`Portrait of ${c.name}, ${c.title}`)}">
 <meta name="twitter:card" content="summary_large_image">
 ${site ? `<link rel="canonical" href="${site}/">\n<meta property="og:url" content="${site}/">\n` : ""}<meta name="theme-color" content="#0F1B2D">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">

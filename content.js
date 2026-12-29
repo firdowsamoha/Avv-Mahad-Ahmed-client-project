@@ -19,8 +19,8 @@ export default {
   photo: "images/portrait.webp",
   cv: "mahad-ahmed-mohamed-cv.pdf",
 
-  // Your web address once you have one, for example "https://www.example.com"
-  siteUrl: "[WEBSITE ADDRESS]",
+  // The web address of the live site. Change it if you connect your own domain.
+  siteUrl: "https://avv-mahad-ahmed.vercel.app",
 
   // Where the contact form sends messages (see README.md). If the service cannot
   // take a message, the visitor is offered email or WhatsApp instead.

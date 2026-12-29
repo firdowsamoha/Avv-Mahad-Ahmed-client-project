@@ -211,8 +211,9 @@ form{display:grid;gap:18px}
 input,select,textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--sans)}
 textarea{resize:vertical}
 [aria-invalid=true]{border:2px solid var(--error);padding:10px 11px}
-.err,.form-err{color:var(--error);font-size:.9375rem;font-weight:500}
-.err:not(:empty){margin-top:6px}.form-err:empty{display:none}
+.err{color:var(--error);font-size:.9375rem;font-weight:500}
+.form-wait{margin:0;font-size:.9375rem}
+.err:not(:empty){margin-top:6px}.form-wait:not(:empty){margin-top:12px}
 form .btn{justify-self:start}
 .done{display:grid;gap:14px;justify-items:start}
 .done h3{font-size:1.625rem}

@@ -239,7 +239,7 @@ ${site ? `<link rel="canonical" href="${site}/">\n<meta property="og:url" conten
         ${field("f-service", "Service needed", `<select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Choose a service</option>${c.services.groups.flatMap((g) => g.items).map((s) => `<option>${esc(s.title)}</option>`).join("")}<option>Not sure yet</option></select>`)}
         ${field("f-message", "Message", `<textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-err"></textarea>`)}
         <button class="btn" type="submit">Request a consultation</button>
-        <p class="form-err" role="alert"></p>
+        <p class="form-wait" role="status"></p>
       </form>
       <div class="done" tabindex="-1" hidden>
         <h3></h3><p class="done-text"></p>

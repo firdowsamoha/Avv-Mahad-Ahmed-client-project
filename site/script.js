@@ -142,7 +142,7 @@ $("#cv-missing")?.addEventListener("click", () => { $("#cv-note").hidden = false
 
 /* Contact form */
 {
-  const form = $("#form"), done = $(".done"), fail = $(".form-err"), send = $("button", form);
+  const form = $("#form"), done = $(".done"), wait = $(".form-wait"), send = $("button", form);
   const messages = {
     "f-name": "Enter your name.",
     "f-email": "Enter your email address.",
@@ -180,7 +180,6 @@ $("#cv-missing")?.addEventListener("click", () => { $("#cv-note").hidden = false
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    fail.textContent = "";
     const bad = Object.keys(messages).filter((id) => !check(id));
     if (bad.length) return $("#" + bad[0]).focus();
 
@@ -201,16 +200,21 @@ $("#cv-missing")?.addEventListener("click", () => { $("#cv-note").hidden = false
     const label = send.textContent;
     send.disabled = true;
     send.textContent = "Sending";
+    // The form service can take most of a minute to answer
+    const slow = setTimeout(() => { wait.textContent = "Still sending. This can take up to a minute, so please keep this page open."; }, 3000);
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _template: "table" }) });
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: AbortSignal.timeout(100000), body: JSON.stringify({ ...data, _subject: subject, _template: "table" }) });
       const reply = await res.json().catch(() => ({}));
       // Some services answer 200 with success "false", for example before the form is activated
       if (!res.ok || String(reply.success) === "false") throw new Error(res.status);
       form.reset();
       finish("Your message was sent", "Thank you. I will reply to the email address you gave.", true);
-    } catch {
-      handOver("Your message was not sent", "The form could not deliver it. Send the same message by email or WhatsApp instead: it is already filled in, and you press send there.");
+    } catch (err) {
+      if (err.name === "TimeoutError") handOver("We could not confirm your message", "The form service did not answer, so your message may not have arrived. To be sure, send it by email or WhatsApp: it is already filled in, and you press send there.");
+      else handOver("Your message was not sent", "The form could not deliver it. Send the same message by email or WhatsApp instead: it is already filled in, and you press send there.");
     } finally {
+      clearTimeout(slow);
+      wait.textContent = "";
       send.disabled = false;
       send.textContent = label;
     }
